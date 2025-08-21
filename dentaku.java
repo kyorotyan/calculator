@@ -1,47 +1,74 @@
-package dentaku;
-
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import javax.swing.*;
 
-public class Dentaku extends JFrame {
-	private static final long serialVersionUID = 1L;
+public class Calculator extends JFrame implements ActionListener {
+    private JTextField display;
+    private String operator = "";
+    private double num1 = 0, num2 = 0;
 
-	JPanel contentPane = new JPanel();
-	BorderLayout borderLayout1 = new BorderLayout();
-	JTextField result = new JTextField(""); //計算結果を表示するテキストフィールド
+    public Calculator() {
+        setTitle("電卓");
+        setSize(300, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-	//フレームのビルド
-	public Dentaku() {
-		contentPane.setLayout(borderLayout1);
-		this.setSize(new Dimension(250, 300));
-		this.setTitle("電子式卓上計算機");
-		this.setContentPane(contentPane);
+        display = new JTextField();
+        display.setEditable(false);
+        display.setHorizontalAlignment(JTextField.RIGHT);
+        add(display, BorderLayout.NORTH);
 
-		contentPane.add(result, BorderLayout.NORTH); //テキストフィールドを配置
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(4, 4, 5, 5));
 
-		JPanel keyPanel = new JPanel(); //ボタンを配置するパネルを用意
-		keyPanel.setLayout(new GridLayout(4, 4)); //4行4列のGridLayoutにする
-		contentPane.add(keyPanel, BorderLayout.CENTER);
+        String[] buttons = {
+            "7", "8", "9", "+",
+            "4", "5", "6", "-",
+            "1", "2", "3", "*",
+            "0", "C", "=", "/"
+        };
 
-		keyPanel.add(new JButton("7"), 0); //ボタンをレイアウトにはめこんでいく
-		keyPanel.add(new JButton("8"), 1);
-		keyPanel.add(new JButton("9"), 2);
-		keyPanel.add(new JButton("÷"), 3);
-		keyPanel.add(new JButton("4"), 4);
-		keyPanel.add(new JButton("5"), 5);
-		keyPanel.add(new JButton("6"), 6);
-		keyPanel.add(new JButton("×"), 7);
-		keyPanel.add(new JButton("1"), 8);
-		keyPanel.add(new JButton("2"), 9);
-		keyPanel.add(new JButton("3"), 10);
-		keyPanel.add(new JButton("－"), 11);
-		keyPanel.add(new JButton("0"), 12);
-		keyPanel.add(new JButton("."), 13);
-		keyPanel.add(new JButton("＋"), 14);
-		keyPanel.add(new JButton("＝"), 15);
+        for (String text : buttons) {
+            JButton button = new JButton(text);
+            button.addActionListener(this);
+            panel.add(button);
+        }
 
-		contentPane.add(new JButton("C"), BorderLayout.SOUTH);//Cボタンを配置する
-		this.setVisible(true);
-	}
+        add(panel, BorderLayout.CENTER);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String cmd = e.getActionCommand();
+
+        if ("0123456789".contains(cmd)) {
+            display.setText(display.getText() + cmd);
+        } else if ("+-*/".contains(cmd)) {
+            num1 = Double.parseDouble(display.getText());
+            operator = cmd;
+            display.setText("");
+        } else if (cmd.equals("=")) {
+            num2 = Double.parseDouble(display.getText());
+            double result = 0;
+            switch (operator) {
+                case "+": result = num1 + num2; break;
+                case "-": result = num1 - num2; break;
+                case "*": result = num1 * num2; break;
+                case "/": 
+                    if (num2 != 0) result = num1 / num2;
+                    else JOptionPane.showMessageDialog(this, "0で割れません！");
+                    break;
+            }
+            display.setText(String.valueOf(result));
+        } else if (cmd.equals("C")) {
+            display.setText("");
+            num1 = num2 = 0;
+            operator = "";
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new Calculator().setVisible(true);
+        });
+    }
 }
