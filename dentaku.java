@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+/* 計算式 */
 public class Calculator extends JFrame implements ActionListener {
     private JTextField display;
     private String operator = "";
