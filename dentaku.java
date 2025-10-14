@@ -3,7 +3,6 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class Calculator extends JFrame implements ActionListener {
-    // テスト用コメントfa
     private JTextField display;
     private String operator = "";
     private double num1 = 0, num2 = 0;
